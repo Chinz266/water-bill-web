@@ -6,22 +6,6 @@
     </p>
   </div>
 
-  <!-- คิวที่ค้างจากครั้งก่อน (ไฟดับ/เน็ตหลุด/ปิดแท็บ) — ถามก่อน ไม่ยัดกลับมาเอง -->
-  @if (pendingRestore && pendingRestoreLeft) {
-    <section class="card step restore-card">
-      <h2 class="step-title">มีคิวค้างจากครั้งที่แล้ว</h2>
-      <!-- ต้องบอกว่าไม่มีรูปให้เทียบแล้ว ไม่งั้นคนกดทำต่อโดยคิดว่ายังตรวจหน้าปัดซ้ำได้ -->
-      <p class="restore-text">
-        ค้างอีก <strong>{{ pendingRestoreLeft }}</strong> ใบ ทำต่อได้ทันที —
-        แต่<strong>ไม่ได้เก็บภาพไว้</strong> เทียบหน้าปัดไม่ได้แล้ว
-      </p>
-      <div class="restore-actions">
-        <button type="button" class="btn btn-primary" (click)="resumeQueue()">ทำต่อจากที่ค้างไว้</button>
-        <button type="button" class="btn btn-ghost" (click)="discardQueue()">ล้างคิวเดิมและเริ่มใหม่</button>
-      </div>
-    </section>
-  }
-
   <!-- ขั้นที่ 1: รอบบิล + เลือกรูป -->
   <section class="card step">
     <div class="step-head">
@@ -96,6 +80,21 @@
     </div>
 
     <p class="field-hint">ครั้งละไม่เกิน {{ maxFiles }} ภาพ · ในคิวตอนนี้ {{ rows.length }} ภาพ</p>
+
+    <!-- คิวที่ค้างจากครั้งก่อน (ไฟดับ/เน็ตหลุด/ปิดแท็บ) — ถามก่อน ไม่ยัดกลับมาเอง
+         เดิมเป็นการ์ดใหญ่คั่นหัวหน้า ทั้งที่เป็นของนาน ๆ โผล่ที คนที่เปิดหน้ามาทำงาน
+         ปกติต้องเลื่อนผ่านมันทุกครั้ง ย้ายมาไว้ตรงนี้เพราะเป็นจุดที่ "เริ่มกอง" อยู่แล้ว -->
+    @if (pendingRestore && pendingRestoreLeft) {
+      <p class="restore-line">
+        <span>
+          มีคิวค้างจากครั้งที่แล้ว <strong>{{ pendingRestoreLeft }}</strong> ใบ
+          <!-- ต้องบอกว่าไม่มีภาพให้เทียบแล้ว ไม่งั้นคนกดทำต่อโดยคิดว่ายังตรวจหน้าปัดซ้ำได้ -->
+          (ไม่ได้เก็บภาพไว้ เทียบหน้าปัดไม่ได้แล้ว)
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="resumeQueue()">กู้คืนคิว</button>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="discardQueue()">ล้างทิ้ง</button>
+      </p>
+    }
 
     @if (membersFailed) {
       <div class="alert alert-danger">

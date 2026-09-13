@@ -2694,3 +2694,26 @@ button.chip:hover {
     font-size: clamp(28px, 8vw, 34px);
   }
 }
+
+
+/* บรรทัดแจ้ง "คิวค้างจากครั้งที่แล้ว" ในหน้าสแกนมิเตอร์ (batch-scan)
+   วางที่ global เพราะ batch-scan.css ชนเพดาน budget ต่อ component แล้ว */
+.restore-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-2);
+  border-radius: var(--radius-sm);
+}
+
+.restore-line > span {
+  flex: 1;
+  min-width: 200px;
+  line-height: 1.5;
+}

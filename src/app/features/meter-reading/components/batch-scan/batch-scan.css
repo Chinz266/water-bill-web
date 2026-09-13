@@ -42,22 +42,6 @@ svg {
 }
 
 /* ---------- คิวที่ค้างจากครั้งก่อน ---------- */
-.restore-card {
-  border: 1.5px solid var(--primary-soft-2);
-  background: var(--primary-soft);
-}
-
-.restore-text {
-  margin: var(--sp-1) 0 var(--sp-2);
-  font-size: 15px;
-}
-
-.restore-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-}
-
 /* ---------- เลือกรูป ---------- */
 .pick-row {
   display: flex;
