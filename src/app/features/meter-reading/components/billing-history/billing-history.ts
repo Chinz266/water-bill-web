@@ -110,6 +110,43 @@ export class BillingHistoryComponent implements OnInit {
     return isToday || bill.payment_status === 'Pending';
   }
 
+  /**
+   * วันที่ของบิลใบหนึ่งที่ควรโชว์ในรายการ = **วันที่จดมาตร** ไม่ใช่วันที่ออกบิล
+   *
+   * รายการถูกจัดกลุ่มด้วย billing_month (รอบบิล) แต่เดิมคอลัมน์โชว์ create_date
+   * ซึ่งเป็นวันที่กดออกบิลจริง สองอย่างนี้อยู่คนละเดือนได้ตามปกติ — จดมาตรปลาย
+   * สิงหาคมแล้วมากดออกบิลต้นกันยายน บิลรอบ "สิงหาคม" ก็จะขึ้นวันที่ 6 กันยายน
+   * คนอ่านแล้วนึกว่าระบบใส่เดือนผิด ทั้งที่ตัวเลขถูกทั้งคู่
+   *
+   * บิลเก่าที่ไม่มีการจดผูกอยู่ (ก่อนมีตาราง meter_readings) ถอยไปใช้วันออกบิล
+   * ซึ่งเป็นวันเดียวที่มีให้ใช้
+   */
+  readingDate(bill: any): string | null {
+    return bill?.meter_reading?.reading_date ?? bill?.create_date ?? null;
+  }
+
+  /**
+   * วันที่จดมาตรอยู่คนละเดือนกับรอบบิลหรือไม่
+   *
+   * เกิดเป็นปกติเมื่อจดปลายเดือนแล้วมากดออกบิลเดือนถัดไป หรือจดย้อนให้รอบที่ค้าง
+   * — ไม่ใช่ความผิดพลาด แต่ต้องติดป้ายไว้ ไม่งั้นคนที่กรองดูรอบ "สิงหาคม" แล้วเห็น
+   * วันที่ 6 กันยายน จะนึกว่าระบบใส่เดือนผิด แล้วไปแก้บิลที่ถูกอยู่แล้ว
+   *
+   * billing_year รับได้ทั้ง พ.ศ. และ ค.ศ. (เหมือน monthLabel ของ BillPrintService)
+   */
+  outsideCycle(bill: any): boolean {
+    const raw = this.readingDate(bill);
+    const date = raw ? new Date(raw) : null;
+    if (!date || isNaN(date.getTime())) return false;
+
+    const month = Number(bill?.billing_month);
+    const year = Number(bill?.billing_year);
+    if (!month || !year) return false;
+
+    const cycleYear = year > 2400 ? year - 543 : year;
+    return date.getMonth() + 1 !== month || date.getFullYear() !== cycleYear;
+  }
+
   openEdit(bill: any): void {
     if (!this.canEdit(bill)) return;
 

@@ -81,7 +81,7 @@
               <tr>
                 <th>บ้านเลขที่</th>
                 <th>เจ้าของบ้าน</th>
-                <th>วันที่บันทึก</th>
+                <th>วันที่จดมาตร</th>
                 <th>เลขมิเตอร์ (ลบ.ม.)</th>
                 <th>ยอดชำระ (บาท)</th>
                 <th>สถานะ</th>
@@ -93,7 +93,14 @@
                 <tr class="row-clickable" (click)="openDetail(bill)">
                   <td class="cell-strong">{{ bill.member?.house_no || '—' }}</td>
                   <td>{{ ownerName(bill) }}</td>
-                  <td class="cell-muted">{{ dateLabel(bill.create_date) }}</td>
+                  <td class="cell-muted">
+                    {{ dateLabel(readingDate(bill)) }}
+                    <!-- จดคนละเดือนกับรอบบิลเกิดได้ปกติ (จดปลายเดือน ออกบิลต้นเดือนถัดไป)
+                         ติดป้ายไว้ไม่ให้คนอ่านแล้วนึกว่าระบบใส่เดือนผิด -->
+                    @if (outsideCycle(bill)) {
+                      <span class="cycle-note">จดคนละเดือนกับรอบบิล</span>
+                    }
+                  </td>
                   <td class="cell-number">{{ bill.current_unit }}</td>
                   <td class="cell-number amount">{{ bill.total_amount | number:'1.2-2' }}</td>
                   <td>
@@ -140,7 +147,12 @@
             </div>
 
             <p class="bill-owner">{{ ownerName(bill) }}</p>
-            <p class="cell-muted bill-date">{{ dateLabel(bill.create_date) }}</p>
+            <p class="cell-muted bill-date">
+              {{ dateLabel(readingDate(bill)) }}
+              @if (outsideCycle(bill)) {
+                <span class="cycle-note">จดคนละเดือนกับรอบบิล</span>
+              }
+            </p>
 
             <div class="bill-figures">
               <div>

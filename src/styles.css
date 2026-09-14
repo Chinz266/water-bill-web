@@ -2717,3 +2717,13 @@ button.chip:hover {
   min-width: 200px;
   line-height: 1.5;
 }
+
+/* ป้าย "จดคนละเดือนกับรอบบิล" ในหน้าประวัติบิล (billing-history)
+   วางที่ global เพราะ billing-history.css ใกล้ชนเพดาน budget ต่อ component
+   เป็นคำอธิบาย ไม่ใช่คำเตือน จึงใช้สีเทาไม่ใช่สีส้ม — บิลพวกนี้ถูกต้องอยู่แล้ว */
+.cycle-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
