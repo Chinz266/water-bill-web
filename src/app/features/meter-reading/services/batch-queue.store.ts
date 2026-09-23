@@ -84,7 +84,7 @@ export function loadQueue(adminId: number | null): StoredQueue | null {
 
   try {
     const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.rows) || typeof parsed.savedAt !== 'number') return null;
+    if (!parsed || !Array.isArray(parsed.rows) || !Number.isFinite(parsed.savedAt)) return null;
     if (Date.now() - parsed.savedAt > MAX_AGE_MS) return null;
 
     // เก็บตอนยังไม่รู้ว่าใคร (adminId เป็น null) ให้ใช้ได้ตามเดิม
@@ -100,10 +100,29 @@ export function loadQueue(adminId: number | null): StoredQueue | null {
 }
 
 function isStoredRow(row: any): row is StoredRow {
+  const nullableNumber = (value: unknown, min: number, max: number) =>
+    value === null || (typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max);
+  const nullableId = (value: unknown) =>
+    value === null || (Number.isSafeInteger(value) && Number(value) > 0);
   return (
     !!row &&
-    typeof row.seq === 'number' &&
+    Number.isSafeInteger(row.seq) && row.seq > 0 &&
+    (row.clientUuid === undefined || (typeof row.clientUuid === 'string' && row.clientUuid.length <= 100)) &&
+    typeof row.fileName === 'string' &&
+    (row.capturedAt === null || (typeof row.capturedAt === 'string' && Number.isFinite(Date.parse(row.capturedAt)))) &&
+    nullableNumber(row.latitude, -90, 90) &&
+    nullableNumber(row.longitude, -180, 180) &&
+    nullableId(row.memberId) &&
+    typeof row.matchedBy === 'string' &&
+    nullableNumber(row.matchMeters, 0, Number.MAX_SAFE_INTEGER) &&
     typeof row.billingKey === 'string' &&
-    typeof row.status === 'string'
+    /^\d{4}-(0[1-9]|1[0-2])$/.test(row.billingKey) &&
+    typeof row.billingFromPhoto === 'boolean' &&
+    nullableNumber(row.unit, 0, Number.MAX_SAFE_INTEGER) &&
+    nullableNumber(row.confidence, 0, 100) &&
+    typeof row.confirmHighUsage === 'boolean' &&
+    ['pending', 'reading', 'ready', 'saving', 'saved', 'read_failed', 'save_failed', 'unknown'].includes(row.status) &&
+    (row.error === null || typeof row.error === 'string') &&
+    nullableId(row.billId)
   );
 }

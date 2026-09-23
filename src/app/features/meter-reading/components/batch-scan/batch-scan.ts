@@ -3007,6 +3007,9 @@ export class BatchScanComponent implements OnInit, OnDestroy {
     oldBillId: number | null
   ): void {
     const row = queue[index];
+    // Persist before HTTP starts so a closed tab recovers an uncertain request
+    // with the same identity, instead of treating it as an unsent reading.
+    this.persist();
 
     this.meterReadingService
       .saveBillFromScan({

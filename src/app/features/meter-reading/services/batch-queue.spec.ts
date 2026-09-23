@@ -77,6 +77,18 @@ describe('batch-queue.store', () => {
     expect(loadQueue(7)).toBeNull();
   });
 
+  it.each([
+    { capturedAt: 'not-a-date' }, { capturedAt: {} },
+    { unit: {} }, { memberId: [] }, { latitude: 91 },
+    { longitude: 181 }, { status: 'not-a-status' },
+    { billingKey: '2026-99' }, { clientUuid: {} },
+  ])('discards unsafe stored values: %j', (over) => {
+    const stored = queue();
+    Object.assign(stored.rows[0], over);
+    saveQueue(stored);
+    expect(loadQueue(7)).toBeNull();
+  });
+
   it('เก็บไว้ตอนยังไม่รู้ว่าใคร ยังกู้ได้', () => {
     saveQueue(queue({ adminId: null }));
 

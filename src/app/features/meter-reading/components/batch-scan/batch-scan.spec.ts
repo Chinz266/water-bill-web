@@ -355,6 +355,18 @@ describe('BatchScanComponent', () => {
     const answerPrevious = (previousUnit: number | null = 0) =>
       http.expectOne(r => r.url.includes('/previous')).flush({ previous_unit: previousUnit, source: 'bill' });
 
+    it('persists the request identity and saving state before sending a bill', () => {
+      component.rows = [row({ memberId: 1, unit: 1250, clientUuid: 'retry-identity' })] as any;
+      component.saveAll();
+      http.expectOne(r => r.url.endsWith('/water-rates/active')).flush({ id: 5 });
+      answerPrevious(1200);
+      const req = http.expectOne(r => r.url.endsWith('/bills/scan'));
+      const stored = JSON.parse(localStorage.getItem('water-bill.batch-queue') ?? 'null');
+      expect(stored?.rows[0].status).toBe('saving');
+      expect(stored?.rows[0].clientUuid).toBe(req.request.body.client_uuid);
+      req.flush({ id: 901 });
+    });
+
     it('ดึงเรทค่าน้ำครั้งเดียว แล้วส่งพิกัด/เวลาถ่ายไปเก็บด้วย', () => {
       component.rows = [
         row({ seq: 1, memberId: 1, unit: 1250, capturedAt: new Date(2026, 6, 20), latitude: 13.75, longitude: 100.5 })
