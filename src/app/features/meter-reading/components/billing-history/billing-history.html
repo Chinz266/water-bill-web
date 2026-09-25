@@ -321,7 +321,7 @@
 
           @if (detail.photo && !photoBroken) {
             <button type="button" class="photo-open" (click)="openPhoto()">
-              <img class="meter-photo" [src]="detail.photo" alt="ภาพหน้าปัดมิเตอร์ตอนจด" (error)="onPhotoError()" />
+              <img class="meter-photo" [securePhoto]="detail.photo" alt="ภาพหน้าปัดมิเตอร์ตอนจด" (error)="onPhotoError()" />
               <span class="photo-hint">แตะที่ภาพเพื่อขยาย</span>
             </button>
           } @else if (detail.photoPurged) {
@@ -432,7 +432,7 @@
 <!-- รูปเต็มจอ — ซ้อนทับหน้ารายละเอียดไว้ ปิดแล้วกลับมาที่เดิมโดยไม่เสียตำแหน่ง -->
 @if (photoZoomed && detail?.photo; as zoomPhoto) {
   <div class="photo-zoom" (click)="closePhoto()">
-    <img [src]="zoomPhoto" alt="ภาพหน้าปัดมิเตอร์ ขนาดเต็ม" (click)="$event.stopPropagation()" />
+    <img [securePhoto]="zoomPhoto" alt="ภาพหน้าปัดมิเตอร์ ขนาดเต็ม" (click)="$event.stopPropagation()" />
     <button type="button" class="photo-zoom-close" (click)="closePhoto()" aria-label="ปิดภาพ">✕</button>
   </div>
 }

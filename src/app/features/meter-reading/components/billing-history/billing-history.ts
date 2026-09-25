@@ -1,3 +1,4 @@
+import { SecurePhotoDirective } from '../../../../core/secure-photo.directive';
 import { Component, OnInit, ChangeDetectorRef, inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { OCR_CONFIDENCE_PERCENT } from '../../../../core/measurement.constants';
 @Component({
   selector: 'app-billing-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ImageCropperComponent],
+  imports: [SecurePhotoDirective, CommonModule, FormsModule, RouterModule, ImageCropperComponent],
   templateUrl: './billing-history.html',
   styleUrls: ['./billing-history.css']
 })

@@ -10,6 +10,7 @@ export type UserRole = 'admin' | 'member';
 // หน้าตาของบัญชีที่หลังบ้านคืนกลับมา (ตัด password ทิ้งก่อนเก็บเสมอ)
 // บัญชีลูกบ้านไม่มีอีเมล/ชื่อ-สกุล มีแค่เบอร์โทร ฟิลด์พวกนี้เลยเป็น optional
 export interface AppUser {
+  villages_id?: number | null;
   id: number;
   fname?: string | null;
   lname?: string | null;
@@ -33,6 +34,11 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
+  village_name: string;
+  village_no: string;
+  provinces_id: number;
+  districts_id: number;
+  subdistricts_id: number;
   fname: string;
   lname: string;
   email: string;

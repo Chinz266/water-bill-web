@@ -1,3 +1,4 @@
+import { SecurePhotoDirective } from '../../../../core/secure-photo.directive';
 import {
   Component,
   OnDestroy,
@@ -43,7 +44,7 @@ import { API_BASE_URL } from '../../../../core/api.config';
 @Component({
   selector: 'app-unassigned-queue',
   standalone: true,
-  imports: [CommonModule, FormsModule, ScrollingModule],
+  imports: [SecurePhotoDirective, CommonModule, FormsModule, ScrollingModule],
   templateUrl: './unassigned-queue.html',
   styleUrls: ['./unassigned-queue.css']
 })

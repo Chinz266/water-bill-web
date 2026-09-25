@@ -36,7 +36,7 @@
       >
         <button type="button" class="queue-photo" (click)="open(row)">
           <!-- lazy: คิวยาว ๆ มีรูปเป็นร้อย โหลดเฉพาะที่เลื่อนมาถึงจริง -->
-          <img [src]="photoUrl(row)" [alt]="'ภาพมิเตอร์รอตรวจ รหัส ' + row.id" loading="lazy" />
+          <img [securePhoto]="photoUrl(row)" [alt]="'ภาพมิเตอร์รอตรวจ รหัส ' + row.id" loading="lazy" />
         </button>
 
         <div class="queue-body">
@@ -94,7 +94,7 @@
         <button type="button" class="modal-close" (click)="close()" aria-label="ปิด">✕</button>
       </div>
 
-      <img class="detail-photo" [src]="photoUrl(row)" alt="ภาพหน้าปัดมิเตอร์" />
+      <img class="detail-photo" [securePhoto]="photoUrl(row)" alt="ภาพหน้าปัดมิเตอร์" />
 
       <!-- ═══ ใบที่ถูกด่านตีกลับ ═══
            ต้องเห็นทั้งเหตุผลและบ้านที่คนหน้างานเลือกไว้ ก่อนจะเริ่มดูตัวเลข

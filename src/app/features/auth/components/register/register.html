@@ -2,7 +2,7 @@
   <div class="auth-card">
     <div class="auth-header">
       <h1>สมัครสมาชิก</h1>
-      <p>สร้างบัญชีผู้ดูแลระบบค่าน้ำประปา</p>
+      <p>1 บัญชีดูแล 1 หมู่บ้าน ข้อมูลแยกจากหมู่บ้านอื่น</p>
     </div>
 
     <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -69,7 +69,7 @@
             id="password"
             [type]="showPassword() ? 'text' : 'password'"
             formControlName="password"
-            placeholder="อย่างน้อย 6 ตัวอักษร"
+            placeholder="อย่างน้อย 8 ตัวอักษร"
             autocomplete="new-password"
             [class.invalid]="password.invalid && password.touched"
           />
@@ -79,13 +79,13 @@
             (click)="togglePassword()"
             [attr.aria-label]="showPassword() ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'"
           >
-            {{ showPassword() ? '' : '' }}
+            {{ showPassword() ? 'ซ่อน' : 'แสดง' }}
           </button>
         </div>
         @if (password.touched && password.hasError('required')) {
           <div class="field-error">กรุณากรอกรหัสผ่าน</div>
         } @else if (password.touched && password.hasError('minlength')) {
-          <div class="field-error">รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร</div>
+          <div class="field-error">รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร</div>
         } @else if (password.touched && password.hasError('maxlength')) {
           <div class="field-error">รหัสผ่านยาวเกิน 45 ตัวอักษร</div>
         }
@@ -107,6 +107,30 @@
           <div class="field-error">รหัสผ่านทั้งสองช่องไม่ตรงกัน</div>
         }
       </div>
+
+      <fieldset class="village-fields">
+        <legend>หมู่บ้านที่คุณดูแล</legend>
+        <p class="village-note">ระบบจะสร้างหมู่บ้านใหม่สำหรับบัญชีนี้ หลังสมัครให้ตั้งค่าเรทค่าน้ำก่อนเริ่มออกบิล</p>
+        <div class="form-row">
+          <div class="field"><label for="village_name">ชื่อหมู่บ้าน</label><input id="village_name" formControlName="village_name" maxlength="200" placeholder="บ้านโนนกราด" /></div>
+          <div class="field"><label for="village_no">หมู่ที่</label><input id="village_no" formControlName="village_no" maxlength="45" placeholder="1" /></div>
+        </div>
+        <div class="field"><label for="provinces_id">จังหวัด</label>
+          <select id="provinces_id" formControlName="provinces_id" (change)="provinceChanged()"><option [ngValue]="0">เลือกจังหวัด</option>@for (item of provinces(); track item.id) { <option [ngValue]="item.id">{{ item.name_in_thai }}</option> }</select>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="districts_id">อำเภอ / เขต</label>
+            <select id="districts_id" formControlName="districts_id" (change)="districtChanged()"><option [ngValue]="0">เลือกอำเภอ / เขต</option>@for (item of districts(); track item.id) { <option [ngValue]="item.id">{{ item.name_in_thai }}</option> }</select>
+          </div>
+          <div class="field"><label for="subdistricts_id">ตำบล / แขวง</label>
+            <select id="subdistricts_id" formControlName="subdistricts_id"><option [ngValue]="0">เลือกตำบล / แขวง</option>@for (item of subdistricts(); track item.id) { <option [ngValue]="item.id">{{ item.name_in_thai }}</option> }</select>
+          </div>
+        </div>
+        @if (form.controls.village_name.touched && (form.controls.village_name.invalid || form.controls.village_no.invalid || form.controls.provinces_id.invalid || form.controls.districts_id.invalid || form.controls.subdistricts_id.invalid)) {
+          <p class="field-error">กรุณากรอกชื่อหมู่บ้าน หมู่ที่ และเลือกที่อยู่ให้ครบ</p>
+        }
+        @if (locationError()) { <p class="field-error" role="alert">{{ locationError() }} <button type="button" (click)="loadProvinces()">โหลดจังหวัดใหม่</button></p> }
+      </fieldset>
 
       @if (errorMessage()) {
         <div class="alert" role="alert">
