@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import {
   CropperPosition,
@@ -138,7 +137,7 @@ export function fitBoxToRatio(box: MeterCropBox, ratio: number, size: Dimensions
 @Component({
   selector: 'app-meter-cropper',
   standalone: true,
-  imports: [CommonModule, ImageCropperComponent],
+  imports: [ImageCropperComponent],
   templateUrl: './meter-cropper.html',
   styleUrl: './meter-cropper.css',
 })

@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import { BillingHistoryComponent } from './features/meter-reading/components/billing-history/billing-history';
-import { HomeComponent } from './features/home/home';
 import { authGuard, guestGuard, memberGuard } from './features/auth/guards/auth.guard';
 import { batchScanLeaveGuard } from './features/meter-reading/components/batch-scan/batch-scan.guard';
 import { batchRegisterLeaveGuard } from './features/member/components/batch-register/batch-register.guard';
@@ -27,11 +25,22 @@ export const routes: Routes = [
   },
 
   // 🌟 หน้าที่ต้องล็อกอินก่อนถึงจะเข้าได้
-  { path: 'home', component: HomeComponent, canActivate: [authGuard] },
+  {
+    path: 'home',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/home/home').then(m => m.HomeComponent),
+  },
   // โหมดจดทีละหลังถูกยุบรวมเข้ากับหน้าสแกนแล้ว (เลือกรูปเดียวก็เดินทางเดิมได้ ครอปได้ในแถว)
   // เหลือ redirect ไว้เพราะลิงก์เก่า/บุ๊กมาร์กของเจ้าหน้าที่ยังชี้มาที่ /scan
   { path: 'scan', redirectTo: 'scan-batch', pathMatch: 'full' },
-  { path: 'history', component: BillingHistoryComponent, canActivate: [authGuard] },
+  {
+    path: 'history',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/meter-reading/components/billing-history/billing-history').then(
+        m => m.BillingHistoryComponent
+      ),
+  },
   {
     // หน้าสแกนมิเตอร์หน้าเดียวของระบบ — ถ่ายทีละหลังหรืออัปทั้งโฟลเดอร์ก็ทางนี้
     path: 'scan-batch',
@@ -110,4 +119,7 @@ export const routes: Routes = [
     canActivate: [memberGuard],
     loadComponent: () => import('./features/report/components/my-reports/my-reports').then(m => m.MyReportsComponent),
   },
+
+  // กัน URL ที่ไม่มีอยู่จริงไม่ให้ค้างหน้าว่าง (authGuard จะพาไปหน้าแรกตามสิทธิ์หรือ /welcome เอง)
+  { path: '**', redirectTo: 'home' },
 ];

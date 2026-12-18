@@ -1,5 +1,4 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { toast } from 'ngx-sonner';
 import { AuthService } from '../../features/auth/services/auth.service';
@@ -7,7 +6,7 @@ import { AuthService } from '../../features/auth/services/auth.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.css']
 })

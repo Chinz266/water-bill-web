@@ -11,8 +11,8 @@ import { LatLng, distanceMeters } from './geo';
  * ลูกบ้าน (มีทั้งปุ่มเติมพิกัดจากรูป และปุ่มยกพิกัดจากครั้งที่จดอยู่แล้ว)
  */
 export interface CoordsReport {
-  /** หน้าที่เจอเรื่อง — ไล่ย้อนได้ว่าบรรทัดนี้เกิดตอนออกบิลโหมดไหน */
-  source: 'batch-scan' | 'meter-cropper';
+  /** หน้าที่เจอเรื่อง — ไล่ย้อนได้ว่าบรรทัดนี้เกิดตอนออกบิลหน้าไหน */
+  source: 'batch-scan';
   houseNo: unknown;
   memberId: unknown;
   /** พิกัดที่บ้านหลังนี้เก็บไว้ในทะเบียน — null คือยังไม่เคยเก็บ */

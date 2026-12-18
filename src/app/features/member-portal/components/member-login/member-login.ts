@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { toast } from 'ngx-sonner';
@@ -13,7 +12,7 @@ import { extractErrorMessage } from '../../../auth/services/auth-error';
 @Component({
   selector: 'app-member-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [ReactiveFormsModule, RouterModule],
   templateUrl: './member-login.html',
   styleUrls: ['../../../auth/auth-shared.css', './member-login.css']
 })

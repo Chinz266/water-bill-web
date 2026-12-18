@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { toast } from 'ngx-sonner';
@@ -23,7 +23,7 @@ import {
 @Component({
   selector: 'app-my-reports',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule],
   templateUrl: './my-reports.html',
   styleUrls: ['../../../member-portal/portal-shared.css', './my-reports.css'],
 })

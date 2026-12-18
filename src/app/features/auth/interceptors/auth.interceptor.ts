@@ -26,6 +26,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   // ไม่ต้องแนบ token ให้ request ที่ไม่ได้ยิงหาหลังบ้านของเรา (เช่นโหลดไฟล์ static)
   const isApiCall = req.url.startsWith(API_BASE_URL);
+  // /auth/* คืน 401 ตอนกรอกรหัสผ่านหรือเบอร์โทรผิด ซึ่งหน้าเข้าสู่ระบบแสดงข้อความเองอยู่แล้ว
+  const isAuthEndpoint = req.url.startsWith(`${API_BASE_URL}/auth/`);
 
   const request = token && isApiCall
     ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
@@ -33,12 +35,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401 && isApiCall && isBrowser) {
+      if (error.status === 401 && isApiCall && !isAuthEndpoint && isBrowser) {
+        const loginRoute = authService.isMember() ? '/member/login' : '/login';
         authService.logout();
         // บอกผู้ใช้ด้วยว่าทำไมถูกพากลับมาหน้าล็อกอิน ไม่งั้นจะงงว่าหลุดเองเฉย ๆ
         toast.error('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง', { id: 'session-expired' });
         // ใช้ชื่อ param ว่า redirectTo ให้ตรงกับที่ login.ts อ่านอยู่แล้ว
-        void router.navigate(['/login'], {
+        void router.navigate([loginRoute], {
           queryParams: { redirectTo: router.url },
         });
       }

@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MemberService } from '../member/services/member.service'; // 🌟 ดึง Service ลูกบ้านมาใช้
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './home.html', // (เช็คชื่อไฟล์ html ของลูกพี่ด้วยนะครับ)
   styleUrls: ['./home.css']
 })

@@ -30,14 +30,6 @@ export interface MeterCropBox {
   source: 'digits' | 'border';
 }
 
-// การจดมิเตอร์ 1 ครั้งของบ้าน 1 หลัง
-export interface MeterReading {
-  id: number;
-  reading_date: string;
-  meter_unit: number;
-  members_id: number;
-}
-
 @Injectable({
   providedIn: 'root'
 })
@@ -45,11 +37,6 @@ export class MeterReadingService {
   private apiUrl = API_BASE_URL;
 
   constructor(private http: HttpClient) { }
-
-  // 1. ฟังก์ชันส่งรูปภาพไปให้ AI ประมวลผล
-  uploadCroppedImage(formData: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}/meter-readings/ocr-upload`, formData);
-  }
 
   /**
    * ถามโมเดลว่า "แถวตัวเลขอยู่ตรงไหนของรูป" เพื่อตั้งกรอบครอปให้ล่วงหน้า
